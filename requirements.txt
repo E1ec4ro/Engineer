@@ -1,0 +1,13 @@
+# Веб + API (Vercel). Для десктопа: pip install -r requirements/desktop.txt
+openai
+Pillow
+pymupdf
+pandas
+python-docx
+python-dotenv
+openpyxl
+fastapi
+uvicorn[standard]
+python-multipart
+tenacity
+redis

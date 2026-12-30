@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SMART ENGINEER — веб</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">SMART<br />ENGINEER</div>
+      <label class="btn btn-secondary file-label">
+        📂 Загрузить файл / PDF
+        <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,image/*,application/pdf" hidden />
+      </label>
+      <details class="settings-panel" open>
+        <summary>⚙️ Параметры предприятия</summary>
+        <label>ФОТ сотрудника, руб/мес<input id="employeeFot" type="number" min="0" step="0.01" placeholder="180000" /></label>
+        <label>Часов в месяц<input id="workingHours" type="number" min="1" step="0.01" value="168" /></label>
+        <label>Нормо час, руб/час<input id="laborRate" type="number" min="0" step="0.01" placeholder="1200" /></label>
+        <label>Материал по умолчанию, руб/кг<input id="materialDefaultPrice" type="number" min="0" step="0.01" placeholder="140" /></label>
+        <label>Инструмент, руб/дет<input id="toolCost" type="number" min="0" step="0.01" placeholder="80" /></label>
+        <label>Расходники, руб/дет<input id="consumablesCost" type="number" min="0" step="0.01" placeholder="30" /></label>
+        <label>Накладные, %<input id="overheadPercent" type="number" min="0" step="0.01" placeholder="20" /></label>
+        <label>Партия, шт<input id="batchSize" type="number" min="1" step="1" placeholder="100" /></label>
+        <label>Закупочные цены материалов<textarea id="materialPrices" rows="3" placeholder="Сталь 45 = 120 руб/кг; 40Х = 160 руб/кг"></textarea></label>
+        <label class="csv-import-label">Импорт CSV цен<input id="materialCsvInput" type="file" accept=".csv,text/csv,text/plain" hidden /></label>
+        <label>Своя база инструмента<textarea id="toolDatabase" rows="3" placeholder="Станок, державки, пластины, фрезы, стойкость, цены"></textarea></label>
+        <label class="csv-import-label">Импорт CSV инструмента<input id="toolCsvInput" type="file" accept=".csv,text/csv,text/plain" hidden /></label>
+      </details>
+      <button type="button" class="btn btn-primary" id="btnAnalyze" disabled>🚀 ЗАПУСТИТЬ АНАЛИЗ</button>
+      <div class="section-label">ЭКСПОРТ</div>
+      <button type="button" class="btn btn-export btn-word" id="btnWord">📄 Отчет в Word</button>
+      <button type="button" class="btn btn-export btn-excel" id="btnExcel">📊 Расчет в Excel</button>
+      <button type="button" class="btn btn-export btn-td" id="btnTdTk">🛠️ Экспорт в ТД / ТК</button>
+      <button type="button" class="btn btn-export btn-norm" id="btnNorm">💰 Экспорт Норм</button>
+      <button type="button" class="btn btn-ghost" id="btnCopy">📋 Копировать текст</button>
+    </aside>
+    <main class="main">
+      <h1 class="title">Анализ инженерной документации</h1>
+      <p class="status" id="status">Ожидание файла (PDF, PNG, JPG, TIF)...</p>
+      <div class="progress hidden" id="progress"><div class="progress-bar"></div></div>
+      <div class="content">
+        <section class="card preview-card">
+          <div class="preview-wrap" id="previewWrap">
+            <span class="preview-placeholder">Предпросмотр чертежа</span>
+            <img id="previewImg" alt="Превью" class="hidden" />
+          </div>
+        </section>
+        <section class="card tabs-card">
+          <div class="tabs">
+            <button type="button" class="tab active" data-tab="result">РЕЗУЛЬТАТ</button>
+            <button type="button" class="tab" data-tab="tech">ТЕХНОЛОГИЯ</button>
+            <button type="button" class="tab" data-tab="otk">КОНТРОЛЬ ОТК</button>
+            <button type="button" class="tab" data-tab="glossary">ГЛОССАРИЙ</button>
+            <button type="button" class="tab" data-tab="economics">ЭКОНОМИКА</button>
+            <button type="button" class="tab" data-tab="logs">ЛОГИ</button>
+          </div>
+          <div class="tab-panels">
+            <div class="tab-panel active" id="panel-result">
+              <pre class="text-out" id="outResult"></pre>
+            </div>
+            <div class="tab-panel" id="panel-tech">
+              <pre class="text-out text-tech" id="outTech"></pre>
+            </div>
+            <div class="tab-panel" id="panel-otk">
+              <pre class="text-out text-otk" id="outOtk"></pre>
+            </div>
+            <div class="tab-panel" id="panel-glossary">
+              <pre class="text-out text-glossary" id="outGlossary"></pre>
+            </div>
+            <div class="tab-panel" id="panel-economics">
+              <pre class="text-out text-economics" id="outEconomics"></pre>
+            </div>
+            <div class="tab-panel" id="panel-logs">
+              <pre class="text-out text-logs" id="outLogs"></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Локальный GUI (main.py): поверх веб-зависимостей из корня
+-r ../requirements.txt
+customtkinter
+pyperclip
